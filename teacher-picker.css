@@ -138,6 +138,14 @@ a.card:hover .card-title,.card-link:hover .card-title { text-decoration: underli
 }
 .sub-section .card-with-demo,.card-with-demo > .card { border-bottom: 0; }
 .card-with-demo > .card { flex: 2 1 10rem; }
+.card-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-bottom: 1px solid var(--line);
+}
+.sub-section .card-item, .card-item > .card, .card-item > .card-with-demo { border-bottom: 0; }
+.card-item > .mb-share { align-self: flex-start; margin: auto 0 8px 60px; }
 .card-demo { flex: 1 1 6.75rem; max-width: 10rem; min-width: 0; align-self: center; margin: 8px 0; }
 .card-demo video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #19283c; border-radius: 4px; }
 .card-demo video:focus-visible { outline: 3px solid #8d3b00; outline-offset: 3px; }
@@ -209,6 +217,7 @@ a.card:hover .card-title,.card-link:hover .card-title { text-decoration: underli
   .card-expandable { padding: 0; }
   .icon-wrap { width: 41px; height: 41px; font-size: 1.35rem; }
   .more { margin-left: 52px; }
+  .card-item > .mb-share { margin-left: 52px; }
   .sub-section { display: block; }
   .sub-section-label { padding: 10px 0 2px; font-size: .96rem; }
   .card-title { font-size: 1.05rem; }
