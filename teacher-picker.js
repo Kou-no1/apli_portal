@@ -24,7 +24,8 @@
     const group = card.closest("[data-subject]")?.dataset.subject || "";
     const sectionName = card.closest("[data-section]").querySelector(".section-label").textContent;
     const searchable = normalize([card.textContent, sectionName, group].join(" "));
-    return { card, group, searchable, preparing: card.classList.contains("card-wip") };
+    const item = card.closest(".card-item");
+    return { card, item, group, searchable, preparing: card.classList.contains("card-wip") };
   });
 
   function filter() {
@@ -36,6 +37,7 @@
         && (!subject.value || entry.group === subject.value)
         && words.every(word => entry.searchable.includes(word));
       entry.card.hidden = !matches;
+      if (entry.item) entry.item.hidden = !matches;
       if (entry.demo) {
         entry.demo.row.hidden = !matches;
         if (!matches && !entry.demo.video.paused) entry.demo.video.pause();
