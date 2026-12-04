@@ -1,380 +1,122 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>先生のためのアプリ集</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --bg: #f7f7f5;
-    --surface: #ffffff;
-    --border: #e5e3dd;
-    --border-hover: #c8c5bc;
-    --text-primary: #1a1a18;
-    --text-secondary: #6b6a65;
-    --text-muted: #9e9c97;
-    --radius-md: 10px;
-    --radius-lg: 14px;
-    --radius-pill: 999px;
-  }
-
-  body {
-    font-family: 'Noto Sans JP', sans-serif;
-    background: var(--bg);
-    color: var(--text-primary);
-    min-height: 100vh;
-    padding: 0 0 4rem;
-  }
-
-  /* ── Header ── */
-  .header {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 2rem 1.5rem 1.5rem;
-    text-align: center;
-  }
-  .header h1 {
-    font-size: clamp(20px, 4vw, 26px);
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-  .header p {
-    font-size: 14px;
-    color: var(--text-secondary);
-    margin-top: 6px;
-  }
-  .guide-link {
-    display: inline-block;
-    padding: 6px 4px;
-    color: #17694d;
-    text-underline-offset: 3px;
-  }
-
-  /* ── Main container ── */
-  .container {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 2rem 1.25rem 0;
-  }
-
-  /* ── Filter bar ── */
-  .filter-bar {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 1.75rem;
-  }
-  .filter-btn {
-    padding: 6px 16px;
-    font-size: 13px;
-    font-family: inherit;
-    font-weight: 400;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-pill);
-    background: var(--surface);
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition: all 0.15s ease;
-    white-space: nowrap;
-  }
-  .filter-btn:hover {
-    border-color: var(--border-hover);
-    color: var(--text-primary);
-  }
-  .filter-btn.active {
-    background: var(--text-primary);
-    color: #fff;
-    border-color: var(--text-primary);
-  }
-
-  /* ── Section label ── */
-  .section-label {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text-muted);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-    margin-top: 2rem;
-  }
-  .section-label:first-of-type { margin-top: 0; }
-
-  /* ── Grid ── */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-    gap: 10px;
-    margin-bottom: 0.5rem;
-  }
-
-  /* ── Card ── */
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 1.1rem 1.15rem 1rem;
-    text-decoration: none;
-    color: inherit;
-    display: block;
-    transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
-  }
-  .card:hover {
-    border-color: var(--border-hover);
-    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-    transform: translateY(-2px);
-  }
-  .card-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    margin-bottom: 10px;
-  }
-  .icon-wrap {
-    width: 38px;
-    height: 38px;
-    border-radius: var(--radius-md);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    flex-shrink: 0;
-  }
-  .tag {
-    font-size: 11px;
-    padding: 3px 9px;
-    border-radius: var(--radius-pill);
-    font-weight: 500;
-    white-space: nowrap;
-  }
-  .card-title {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: 5px;
-    line-height: 1.4;
-  }
-  .card-desc {
-    font-size: 12px;
-    color: var(--text-secondary);
-    line-height: 1.6;
-  }
-
-  /* ── Category colors ── */
-  .cat-timer   .icon-wrap { background: #dff0ff; }
-  .cat-lottery .icon-wrap { background: #ede9fe; }
-  .cat-group   .icon-wrap { background: #dcfce7; }
-  .cat-class   .icon-wrap { background: #fef3c7; }
-  .cat-admin   .icon-wrap { background: #ffe4e6; }
-  .cat-event    .icon-wrap { background: #d1fae5; }
-  .cat-facility  .icon-wrap { background: #e0f2fe; }
-  .cat-homeroom  .icon-wrap { background: #fce7f3; }
-  .cat-teacher   .icon-wrap { background: #f0fdf4; }
-
-  .tag-timer    { background: #dff0ff; color: #1e60a8; }
-  .tag-lottery  { background: #ede9fe; color: #5b21b6; }
-  .tag-group    { background: #dcfce7; color: #166534; }
-  .tag-class    { background: #fef3c7; color: #92400e; }
-  .tag-admin    { background: #ffe4e6; color: #9f1239; }
-  .tag-event    { background: #d1fae5; color: #065f46; }
-  .tag-facility { background: #e0f2fe; color: #0369a1; }
-  .tag-homeroom { background: #fce7f3; color: #9d174d; }
-  .tag-teacher  { background: #f0fdf4; color: #166534; }
-
-  /* ── Hidden ── */
-  .card.hidden { display: none; }
-  .section-block.hidden { display: none; }
-
-  /* ── 工事中カード ── */
-  .card-wip { opacity: 0.6; cursor: not-allowed; }
-  .card-wip:hover { border-color: var(--border); box-shadow: none; transform: none; }
-  .tag-wip { background: #fef3c7; color: #92400e; }
-  .wip-note { font-size: 11px; color: var(--text-muted); margin-top: 8px; }
-
-  /* ── Expandable card (詳しく) ── */
-  .card-expandable { align-self: start; }
-  .card-link { display: block; color: inherit; text-decoration: none; }
-  .more { margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 8px; }
-  .more summary {
-    list-style: none;
-    cursor: pointer;
-    font-size: 12px;
-    font-weight: 500;
-    color: #0369a1;
-    user-select: none;
-  }
-  .more summary::-webkit-details-marker { display: none; }
-  .more summary:hover { text-decoration: underline; }
-  .more summary .t-close { display: none; }
-  .more[open] summary .t-open { display: none; }
-  .more[open] summary .t-close { display: inline; }
-  .more ul { margin: 8px 0 2px; padding-left: 1.1em; }
-  .more li { font-size: 12px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 4px; }
-
-  /* ── Sub section ── */
-  .sub-section { margin-top: 1rem; }
-  .sub-section-label {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text-secondary);
-    margin-bottom: 8px;
-    padding-left: 2px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .sub-section-label::before {
-    content: '';
-    display: inline-block;
-    width: 3px;
-    height: 12px;
-    background: #fbbf24;
-    border-radius: 2px;
-  }
-  .grade-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .grade-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 16px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-pill);
-    font-size: 13px;
-    font-weight: 500;
-    font-family: inherit;
-    color: var(--text-primary);
-    text-decoration: none;
-    transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
-    white-space: nowrap;
-  }
-  .grade-btn:hover {
-    border-color: #fbbf24;
-    box-shadow: 0 2px 8px rgba(251,191,36,0.2);
-    transform: translateY(-1px);
-  }
-  .grade-btn .grade-num {
-    width: 22px;
-    height: 22px;
-    background: #fef3c7;
-    color: #92400e;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-
-  /* ── Footer ── */
-  .footer {
-    text-align: center;
-    margin-top: 3rem;
-    font-size: 12px;
-    color: var(--text-muted);
-  }
-
-  /* ── Responsive ── */
-  @media (max-width: 480px) {
-    .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-    .filter-btn { font-size: 12px; padding: 5px 12px; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>先生のためのアプリ集｜授業・学級経営・校務の道具を探す｜まなびたね</title>
+  <meta name="description" content="まなびたねの先生向けアプリ集。授業で使う教材、タイマー、学級経営や校務の道具を、目的・教科・キーワードから探せます。">
+  <link rel="canonical" href="https://manabitane.jp/apli_portal/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="まなびたね">
+  <meta property="og:title" content="先生のためのアプリ集｜まなびたね">
+  <meta property="og:description" content="授業・学級経営・校務の道具を、目的と教科から選べます。">
+  <meta property="og:url" content="https://manabitane.jp/apli_portal/">
+  <meta property="og:image" content="https://manabitane.jp/apli_portal/assets/desk.webp">
+  <meta property="og:image:alt" content="先生の机に並ぶ授業の道具">
+  <meta name="theme-color" content="#faf9f4">
+  <link rel="icon" type="image/svg+xml" href="assets/brand.svg">
+  <link rel="stylesheet" href="teacher-picker.css">
+  <script defer src="teacher-picker.js"></script>
 </head>
-<body>
-
-<div class="header">
-  <h1>🏫 先生のためのアプリ集</h1>
-  <p>カテゴリを選んで、使いたいアプリを見つけてください</p>
-  <p><a class="guide-link" href="https://manabitane.jp/guide/">教材案内：作った先生と、計算の星・都道府県パズルの使い方</a></p>
-</div>
-
-<div class="container">
-
-  <!-- Filter -->
-  <div class="filter-bar">
-    <button class="filter-btn active" data-filter="all">すべて</button>
-    <button class="filter-btn" data-filter="homeroom">🐉 学級経営</button>
-    <button class="filter-btn" data-filter="teacher">🌱 教師力向上</button>
-    <button class="filter-btn" data-filter="timer">⏱ タイマー</button>
-    <button class="filter-btn" data-filter="lottery">🎲 抽選</button>
-    <button class="filter-btn" data-filter="class">📚 授業</button>
-    <button class="filter-btn" data-filter="admin">📋 校務</button>
-    <button class="filter-btn" data-filter="event">🏫 学校行事</button>
+<body id="top">
+<a class="skip-link" href="#main">本文へ進む</a>
+<header class="site-header"><div class="wrap head">
+  <a class="brand" href="https://manabitane.jp/" aria-label="まなびたね ホーム"><img src="assets/brand.svg" width="41" height="41" alt=""><strong>まなびたね</strong></a>
+  <nav aria-label="まなびたねの入口"><a href="https://manabitane.jp/manabinotobira/">学習アプリ</a><a href="https://manabitane.jp/guide/">保護者向け</a><a href="https://manabitane.jp/apli_portal/" aria-current="page">先生向け</a></nav>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+  <div class="hero">
+    <section class="hero-main" aria-labelledby="title">
+      <p class="eyebrow">まなびたねの先生向けポータル</p>
+      <h1 id="title">先生のための<br><em>アプリ集</em></h1>
+      <p class="lead">教室のタイマーから教材づくりまで。授業や校務で使いたい道具を選べます。</p>
+      <form class="search-form" id="teacher-search" role="search" data-enhance>
+        <label class="sr-only" for="query">アプリ名・キーワード</label>
+        <i class="magnify" aria-hidden="true"></i><input type="search" id="query" name="q" placeholder="アプリ名・キーワードで探す" enterkeyhint="search"><button type="submit">検索</button>
+      </form>
+    </section>
+    <aside class="desk-note" aria-labelledby="quick-heading">
+      <img src="assets/desk.webp" alt="" class="desk-art" width="720" height="480">
+      <div class="desk-content"><h2 id="quick-heading">すぐに開く</h2>
+        <nav class="quick-launches" aria-label="よく使う場面からアプリを開く">
+          <a class="quick-launch" data-tone="timer" href="https://manabitane.jp/quiet-digits/" target="_blank" rel="noopener"><span class="quick-purpose">時間をはかる</span><strong>クワ・デジ</strong><span class="sr-only">を新しいタブで開く</span></a>
+<a class="quick-launch" data-tone="class" href="https://manabitane.jp/yoyaku-navi/" target="_blank" rel="noopener"><span class="quick-purpose">国語の授業</span><strong>要約ナビ</strong><span class="sr-only">を新しいタブで開く</span></a>
+<a class="quick-launch" data-tone="admin" href="https://manabitane.jp/masume/" target="_blank" rel="noopener"><span class="quick-purpose">プリントを作る</span><strong>マス目・罫線</strong><span class="sr-only">を新しいタブで開く</span></a>
+        </nav>
+      </div>
+    </aside>
   </div>
-
-  <!-- 学級経営 -->
-  <div class="section-block" data-section="homeroom">
-    <div class="section-label">学級経営</div>
+  <section id="picker" class="picker" aria-labelledby="purpose-title">
+    <div class="section-heading"><h2 id="purpose-title">目的から探す</h2></div>
+    <nav class="purpose-list" aria-label="目的から探す">
+      <a class="purpose" href="#results" data-category="all" aria-current="true"><span class="purpose-icon" aria-hidden="true">▦</span><span>すべて</span></a><a class="purpose" href="#class" data-category="class"><span class="purpose-icon" aria-hidden="true">本</span><span>授業</span></a><a class="purpose" href="#homeroom" data-category="homeroom"><span class="purpose-icon" aria-hidden="true">◎</span><span>学級経営</span></a><a class="purpose" href="#timer" data-category="timer"><span class="purpose-icon" aria-hidden="true">◷</span><span>タイマー</span></a><a class="purpose" href="#lottery" data-category="lottery"><span class="purpose-icon" aria-hidden="true">◇</span><span>抽選・ビンゴ</span></a><a class="purpose" href="#event" data-category="event"><span class="purpose-icon" aria-hidden="true">旗</span><span>学校行事</span></a><a class="purpose" href="#admin" data-category="admin"><span class="purpose-icon" aria-hidden="true">▤</span><span>校務・ツール</span></a><a class="purpose" href="#teacher" data-category="teacher"><span class="purpose-icon" aria-hidden="true">芽</span><span>教師力向上</span></a>
+    </nav>
+    <div class="filter-row" data-enhance>
+      <label for="subject">授業の教科</label><select form="teacher-search" id="subject" name="subject"><option value="">すべての教科</option><option value="国語">国語</option><option value="算数">算数</option><option value="社会">社会</option><option value="理科">理科</option><option value="体育">体育</option><option value="音楽">音楽</option><option value="プログラミング・情報">プログラミング・情報</option><option value="タイピング">タイピング</option><option value="総合的な学習の時間">総合的な学習の時間</option></select>
+      <button type="button" id="reset">条件を解除</button>
+      <p id="count" role="status" aria-live="polite" aria-atomic="true">40件のアプリ・準備中3件</p>
+    </div>
+  </section>
+  <section class="results" id="results" tabindex="-1" aria-labelledby="results-title">
+    <div class="section-heading"><h2 id="results-title">アプリ一覧</h2><p class="result-notice">アプリは新しいタブで開きます。</p></div>
+    <p id="empty" hidden>条件に合うアプリがありません。キーワードや目的・教科を変えてみてください。</p>
+    <section class="section-block" data-section="homeroom" id="homeroom">
+    <h3 class="section-label">学級経営</h3>
     <div class="grid">
-      <div class="card cat-homeroom card-wip" data-cat="homeroom" aria-disabled="true">
+      <a class="card cat-homeroom" data-cat="homeroom" href="https://manabitane.jp/grouping/" target="_blank" rel="noopener">
         <div class="card-top">
-          <div class="icon-wrap">🐉</div>
+          <div class="icon-wrap" aria-hidden="true">👥</div>
+          <span class="tag tag-homeroom">学級経営</span>
+        </div>
+        <div class="card-title">グルーピング</div>
+        <div class="card-desc">名簿貼り付け・Excel読み込み対応。PDF出力まで完結</div>
+      </a>
+      <a class="card cat-homeroom" data-cat="homeroom" href="https://manabitane.jp/Sekigae/" target="_blank" rel="noopener">
+        <div class="card-top">
+          <div class="icon-wrap" aria-hidden="true">💺</div>
+          <span class="tag tag-homeroom">学級経営</span>
+        </div>
+        <div class="card-title">席替えアプリ</div>
+        <div class="card-desc">NGペア・固定席・エリア指定・シークレットモード搭載。A4印刷対応</div>
+      </a>
+      <a class="card cat-homeroom" data-cat="homeroom" href="https://manabitane.jp/activity-portal/" target="_blank" rel="noopener">
+        <div class="card-top">
+          <div class="icon-wrap" aria-hidden="true">🎉</div>
+          <span class="tag tag-homeroom">学級経営</span>
+        </div>
+        <div class="card-title">学級づくりアクティビティ集</div>
+        <div class="card-desc">隙間時間に学級の絆レベルを上げられる</div>
+      </a>
+    <div class="card cat-homeroom card-wip" data-cat="homeroom" aria-disabled="true">
+        <div class="card-top">
+          <div class="icon-wrap" aria-hidden="true">🐉</div>
           <span class="tag tag-wip">🚧 工事中</span>
         </div>
         <div class="card-title">そだて！クラスモン</div>
         <div class="card-desc">クラスみんなでクエストにちょうせんして、いっしょにキャラクターをそだてよう！</div>
         <div class="wip-note">いまは準備中です。公開までしばらくお待ちください</div>
       </div>
-      <a class="card cat-homeroom" data-cat="homeroom" href="https://manabitane.jp/grouping/" target="_blank">
-        <div class="card-top">
-          <div class="icon-wrap">👥</div>
-          <span class="tag tag-homeroom">学級経営</span>
-        </div>
-        <div class="card-title">グルーピング</div>
-        <div class="card-desc">名簿貼り付け・Excel読み込み対応。PDF出力まで完結</div>
-      </a>
-      <a class="card cat-homeroom" data-cat="homeroom" href="https://manabitane.jp/Sekigae/" target="_blank">
-        <div class="card-top">
-          <div class="icon-wrap">💺</div>
-          <span class="tag tag-homeroom">学級経営</span>
-        </div>
-        <div class="card-title">席替えアプリ</div>
-        <div class="card-desc">NGペア・固定席・エリア指定・シークレットモード搭載。A4印刷対応</div>
-      </a>
-      <a class="card cat-homeroom" data-cat="homeroom" href="https://manabitane.jp/activity-portal/" target="_blank">
-        <div class="card-top">
-          <div class="icon-wrap">🎉</div>
-          <span class="tag tag-homeroom">学級経営</span>
-        </div>
-        <div class="card-title">学級づくりアクティビティ集</div>
-        <div class="card-desc">隙間時間に学級の絆レベルを上げられる</div>
-      </a>
-    </div>
-  </div>
-
-  <!-- 教師力向上 -->
-  <div class="section-block" data-section="teacher">
-    <div class="section-label">教師力向上</div>
+      </div>
+  </section><section class="section-block" data-section="teacher" id="teacher">
+    <h3 class="section-label">教師力向上</h3>
     <div class="grid">
-      <a class="card cat-teacher" data-cat="teacher" href="https://manabitane.jp/teacherchi/" target="_blank">
+      <a class="card cat-teacher" data-cat="teacher" href="https://manabitane.jp/teacherchi/" target="_blank" rel="noopener">
         <div class="card-top">
-          <div class="icon-wrap">🌱</div>
+          <div class="icon-wrap" aria-hidden="true">🌱</div>
           <span class="tag tag-teacher">教師力向上</span>
         </div>
         <div class="card-title">せんせいっち</div>
         <div class="card-desc">毎日のミッションを達成し、PDCAを回してキャラクターを育てよう</div>
       </a>
     </div>
-  </div>
-
-  <!-- タイマー -->
-  <div class="section-block" data-section="timer">
-    <div class="section-label">タイマー</div>
+  </section><section class="section-block" data-section="timer" id="timer">
+    <h3 class="section-label">タイマー</h3>
     <div class="grid">
       <div class="card cat-timer card-expandable" data-cat="timer">
-        <a class="card-link" href="https://manabitane.jp/quiet-digits/" target="_blank">
+        <a class="card-link" href="https://manabitane.jp/quiet-digits/" target="_blank" rel="noopener">
           <div class="card-top">
-            <div class="icon-wrap">⏱</div>
+            <div class="icon-wrap" aria-hidden="true"><img src="https://manabitane.jp/quiet-digits/icons/icon-192.png" width="40" height="40" alt="" loading="lazy"></div>
             <span class="tag tag-timer">タイマー</span>
           </div>
           <div class="card-title">クワ・デジ（Quiet Digits）</div>
@@ -390,75 +132,69 @@
           </ul>
         </details>
       </div>
-      <a class="card cat-timer" data-cat="timer" href="https://manabitane.jp/hachiware_timer/" target="_blank">
+      <a class="card cat-timer" data-cat="timer" href="https://manabitane.jp/hachiware_timer/" target="_blank" rel="noopener">
         <div class="card-top">
-          <div class="icon-wrap">🐱</div>
+          <div class="icon-wrap" aria-hidden="true">🐱</div>
           <span class="tag tag-timer">タイマー</span>
         </div>
         <div class="card-title">はちわれタイマー</div>
         <div class="card-desc">数字ボタンで直感操作。かわいいはちわれが動く</div>
       </a>
-      <a class="card cat-timer" data-cat="timer" href="https://manabitane.jp/UFO_Timer/" target="_blank">
+      <a class="card cat-timer" data-cat="timer" href="https://manabitane.jp/UFO_Timer/" target="_blank" rel="noopener">
         <div class="card-top">
-          <div class="icon-wrap">👽</div>
+          <div class="icon-wrap" aria-hidden="true">👽</div>
           <span class="tag tag-timer">タイマー</span>
         </div>
         <div class="card-title">UFOタイマー</div>
         <div class="card-desc">ミッションをコンプリートせよ！</div>
       </a>
     </div>
-  </div>
-
-  <!-- 抽選 -->
-  <div class="section-block" data-section="lottery">
-    <div class="section-label">抽選・ビンゴ</div>
+  </section><section class="section-block" data-section="lottery" id="lottery">
+    <h3 class="section-label">抽選・ビンゴ</h3>
     <div class="grid">
-      <a class="card cat-lottery" data-cat="lottery" href="https://manabitane.jp/gorilla_draw/" target="_blank">
+      <a class="card cat-lottery" data-cat="lottery" href="https://manabitane.jp/gorilla_draw/" target="_blank" rel="noopener">
         <div class="card-top">
-          <div class="icon-wrap">🦍</div>
+          <div class="icon-wrap" aria-hidden="true">🦍</div>
           <span class="tag tag-lottery">抽選</span>
         </div>
         <div class="card-title">ゴリラドロー</div>
         <div class="card-desc">母数を一発選択。派手な演出で結果発表。履歴表示あり</div>
       </a>
-      <a class="card cat-lottery" data-cat="lottery" href="https://manabitane.jp/mgical_cat_draw/" target="_blank">
+      <a class="card cat-lottery" data-cat="lottery" href="https://manabitane.jp/mgical_cat_draw/" target="_blank" rel="noopener">
         <div class="card-top">
-          <div class="icon-wrap">🪄</div>
+          <div class="icon-wrap" aria-hidden="true">🪄</div>
           <span class="tag tag-lottery">抽選</span>
         </div>
         <div class="card-title">マジカルキャットドロー</div>
         <div class="card-desc">しろねこが占う本格抽選アプリ</div>
       </a>
-      <a class="card cat-lottery" data-cat="lottery" href="https://manabitane.jp/UFO_draw/" target="_blank">
+      <a class="card cat-lottery" data-cat="lottery" href="https://manabitane.jp/UFO_draw/" target="_blank" rel="noopener">
         <div class="card-top">
-          <div class="icon-wrap">👽</div>
+          <div class="icon-wrap" aria-hidden="true">👽</div>
           <span class="tag tag-lottery">抽選</span>
         </div>
         <div class="card-title">UFOドロー</div>
         <div class="card-desc">宇宙人が抽選する個性派アプリ</div>
       </a>
-      <a class="card cat-lottery" data-cat="lottery" href="https://manabitane.jp/Bingo/" target="_blank">
+      <a class="card cat-lottery" data-cat="lottery" href="https://manabitane.jp/Bingo/" target="_blank" rel="noopener">
         <div class="card-top">
-          <div class="icon-wrap">🎯</div>
+          <div class="icon-wrap" aria-hidden="true">🎯</div>
           <span class="tag tag-lottery">抽選</span>
         </div>
         <div class="card-title">ドキドキ BINGO</div>
         <div class="card-desc">ビンゴルーレットアプリ</div>
       </a>
     </div>
-  </div>
-
-  <!-- 授業 -->
-  <div class="section-block" data-section="class">
-    <div class="section-label">授業</div>
+  </section><section class="section-block" data-section="class" id="class">
+    <h3 class="section-label">授業</h3>
 
     <!-- 国語 -->
-    <div class="sub-section">
-      <div class="sub-section-label">国語</div>
+    <div class="sub-section" data-subject="国語" id="lesson-japanese">
+      <h4 class="sub-section-label">国語</h4>
       <div class="grid">
-        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/yoyaku-navi/" target="_blank">
+        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/yoyaku-navi/" target="_blank" rel="noopener">
           <div class="card-top">
-            <div class="icon-wrap">📖</div>
+            <div class="icon-wrap" aria-hidden="true">📖</div>
             <span class="tag tag-class">国語</span>
           </div>
           <div class="card-title">要約ナビ</div>
@@ -468,12 +204,12 @@
     </div>
 
     <!-- 算数 -->
-    <div class="sub-section">
-      <div class="sub-section-label">算数</div>
+    <div class="sub-section" data-subject="算数" id="lesson-math">
+      <h4 class="sub-section-label">算数</h4>
       <div class="grid">
-        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/math-planet/" target="_blank">
+        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/math-planet/" target="_blank" rel="noopener">
           <div class="card-top">
-            <div class="icon-wrap">⭐</div>
+            <div class="icon-wrap" aria-hidden="true"><img src="https://manabitane.jp/guide/assets/math.png" width="40" height="40" alt="" loading="lazy"></div>
             <span class="tag tag-class">算数</span>
           </div>
           <div class="card-title">けいさんのほし</div>
@@ -483,36 +219,36 @@
     </div>
 
     <!-- 社会 -->
-    <div class="sub-section">
-      <div class="sub-section-label">社会</div>
+    <div class="sub-section" data-subject="社会" id="lesson-social">
+      <h4 class="sub-section-label">社会</h4>
       <div class="grid">
-        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/todofuken/docs/index.html?v=latest" target="_blank">
+        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/todofuken/docs/index.html?v=latest" target="_blank" rel="noopener">
           <div class="card-top">
-            <div class="icon-wrap">🗾</div>
+            <div class="icon-wrap" aria-hidden="true"><img src="https://manabitane.jp/guide/assets/puzzle.png" width="40" height="40" alt="" loading="lazy"></div>
             <span class="tag tag-class">社会</span>
           </div>
           <div class="card-title">パズルで覚える！都道府県</div>
           <div class="card-desc">パズルをしながら、都道府県の位置や県庁所在地までばっちり暗記</div>
         </a>
-        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/chizukigo/" target="_blank">
+        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/chizukigo/" target="_blank" rel="noopener">
           <div class="card-top">
-            <div class="icon-wrap">🗺️</div>
+            <div class="icon-wrap" aria-hidden="true">🗺️</div>
             <span class="tag tag-class">社会</span>
           </div>
           <div class="card-title">地図記号クイズ</div>
           <div class="card-desc">苦手な子が多い地図記号もクイズでばっちり100点満点💯</div>
         </a>
-        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/shakai-journey/shakai-quest/" target="_blank">
+        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/shakai-journey/shakai-quest/" target="_blank" rel="noopener">
           <div class="card-top">
-            <div class="icon-wrap">⛩️</div>
+            <div class="icon-wrap" aria-hidden="true">⛩️</div>
             <span class="tag tag-class">社会</span>
           </div>
           <div class="card-title">時空社会御朱印帳</div>
           <div class="card-desc">日本各地や時空を旅しながら"御朱印"を集めよう！</div>
         </a>
-        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/rekishi-quiz/" target="_blank">
+        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/rekishi-quiz/" target="_blank" rel="noopener">
           <div class="card-top">
-            <div class="icon-wrap">🏯</div>
+            <div class="icon-wrap" aria-hidden="true">🏯</div>
             <span class="tag tag-class">社会</span>
           </div>
           <div class="card-title">れきしクイズ</div>
@@ -522,28 +258,28 @@
     </div>
 
     <!-- 理科 -->
-    <div class="sub-section">
-      <div class="sub-section-label">理科</div>
+    <div class="sub-section" data-subject="理科" id="lesson-science">
+      <h4 class="sub-section-label">理科</h4>
       <div class="grid">
-        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/rika-navi/index.html" target="_blank">
+        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/rika-navi/index.html" target="_blank" rel="noopener">
           <div class="card-top">
-            <div class="icon-wrap">🔬</div>
+            <div class="icon-wrap" aria-hidden="true">🔬</div>
             <span class="tag tag-class">理科</span>
           </div>
           <div class="card-title">理科問題解決ナビ</div>
           <div class="card-desc">理科の問題解決の流れをナビゲート</div>
         </a>
-        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/detective-science/" target="_blank">
+        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/detective-science/" target="_blank" rel="noopener">
           <div class="card-top">
-            <div class="icon-wrap">🔍</div>
+            <div class="icon-wrap" aria-hidden="true">🔍</div>
             <span class="tag tag-class">理科</span>
           </div>
           <div class="card-title">理科捜査局</div>
           <div class="card-desc">科学的にドキドキハラハラ謎解きしながら自然に考察力をアップ！</div>
         </a>
-        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/science-RPG/" target="_blank">
+        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/science-RPG/" target="_blank" rel="noopener">
           <div class="card-top">
-            <div class="icon-wrap">⚗️</div>
+            <div class="icon-wrap" aria-hidden="true">⚗️</div>
             <span class="tag tag-class">理科</span>
           </div>
           <div class="card-title">サイエンス・クエスト</div>
@@ -553,20 +289,20 @@
     </div>
 
     <!-- 体育 -->
-    <div class="sub-section">
-      <div class="sub-section-label">体育</div>
+    <div class="sub-section" data-subject="体育" id="lesson-pe">
+      <h4 class="sub-section-label">体育</h4>
       <div class="grid">
-        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/taiiku-navi/" target="_blank">
+        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/taiiku-navi/" target="_blank" rel="noopener">
           <div class="card-top">
-            <div class="icon-wrap">🤸</div>
+            <div class="icon-wrap" aria-hidden="true">🤸</div>
             <span class="tag tag-class">体育</span>
           </div>
           <div class="card-title">体育ナビ</div>
           <div class="card-desc">鉄棒・マット運動などの技能を段階的にナビゲート</div>
         </a>
-        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/PE-timer/" target="_blank">
+        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/PE-timer/" target="_blank" rel="noopener">
           <div class="card-top">
-            <div class="icon-wrap">⏱️</div>
+            <div class="icon-wrap" aria-hidden="true">⏱️</div>
             <span class="tag tag-class">体育</span>
           </div>
           <div class="card-title">体育タイマー</div>
@@ -576,12 +312,12 @@
     </div>
 
     <!-- 音楽 -->
-    <div class="sub-section">
-      <div class="sub-section-label">音楽</div>
+    <div class="sub-section" data-subject="音楽" id="lesson-music">
+      <h4 class="sub-section-label">音楽</h4>
       <div class="grid">
-        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/recorder-quest/dist/index.html" target="_blank">
+        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/recorder-quest/" target="_blank" rel="noopener">
           <div class="card-top">
-            <div class="icon-wrap">🎵</div>
+            <div class="icon-wrap" aria-hidden="true">🎵</div>
             <span class="tag tag-class">音楽</span>
           </div>
           <div class="card-title">リコーダークエスト</div>
@@ -591,28 +327,21 @@
     </div>
 
     <!-- 情報 -->
-    <div class="sub-section">
-      <div class="sub-section-label">プログラミング・情報</div>
+    <div class="sub-section" data-subject="プログラミング・情報" id="lesson-information">
+      <h4 class="sub-section-label">プログラミング・情報</h4>
       <div class="grid">
-        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/graph-no-tane/dist/index.html" target="_blank">
+        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/graph-no-tane/dist/index.html" target="_blank" rel="noopener">
           <div class="card-top">
-            <div class="icon-wrap">📈</div>
+            <div class="icon-wrap" aria-hidden="true">📈</div>
             <span class="tag tag-class">情報</span>
           </div>
           <div class="card-title">グラフナビゲーター（グラフのたね）</div>
           <div class="card-desc">グラフの読み方・作り方をナビゲート</div>
         </a>
-        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/info-moral-simulator/" target="_blank">
+
+        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/blockseed/" target="_blank" rel="noopener">
           <div class="card-top">
-            <div class="icon-wrap">📱</div>
-            <span class="tag tag-class">情報</span>
-          </div>
-          <div class="card-title">情報モラル・シミュレーター</div>
-          <div class="card-desc">SNS・チャット・生成AI・オンラインゲーム。「ちょっとだけ」の判断がその後どうつながるかを安全に疑似体験</div>
-        </a>
-        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/blockseed/" target="_blank">
-          <div class="card-top">
-            <div class="icon-wrap">🧩</div>
+            <div class="icon-wrap" aria-hidden="true">🧩</div>
             <span class="tag tag-class">プログラミング</span>
           </div>
           <div class="card-title">ブロックのたね</div>
@@ -622,12 +351,12 @@
     </div>
 
     <!-- タイピング -->
-    <div class="sub-section">
-      <div class="sub-section-label">タイピング</div>
+    <div class="sub-section" data-subject="タイピング" id="lesson-typing">
+      <h4 class="sub-section-label">タイピング</h4>
       <div class="grid">
-        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/ninda-do/" target="_blank">
+        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/ninda-do/" target="_blank" rel="noopener">
           <div class="card-top">
-            <div class="icon-wrap">🥷</div>
+            <div class="icon-wrap" aria-hidden="true">🥷</div>
             <span class="tag tag-class">タイピング</span>
           </div>
           <div class="card-title">忍打道 -NINDA DO-</div>
@@ -637,12 +366,12 @@
     </div>
 
     <!-- 総合的な学習の時間 -->
-    <div class="sub-section">
-      <div class="sub-section-label">総合的な学習の時間</div>
+    <div class="sub-section" data-subject="総合的な学習の時間" id="lesson-inquiry">
+      <h4 class="sub-section-label">総合的な学習の時間</h4>
       <div class="grid">
-        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/kamakura-shugaku/" target="_blank">
+        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/kamakura-shugaku/" target="_blank" rel="noopener">
           <div class="card-top">
-            <div class="icon-wrap">⛩️</div>
+            <div class="icon-wrap" aria-hidden="true">⛩️</div>
             <span class="tag tag-class">総合</span>
           </div>
           <div class="card-title">鎌倉たびクエスト</div>
@@ -652,123 +381,124 @@
     </div>
 
     <!-- 道徳・全般 -->
-    <div class="sub-section">
-      <div class="sub-section-label">道徳・全般</div>
-      <div class="grid">
-        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/cocoro_meter/" target="_blank">
-          <div class="card-top">
-            <div class="icon-wrap">❤️</div>
-            <span class="tag tag-class">道徳</span>
-          </div>
-          <div class="card-title">道徳心情メーター</div>
-          <div class="card-desc">集計＆マッピング。ミライシードにない機能。出席番号で送信</div>
-        </a>
-        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/hidden_hand/" target="_blank">
-          <div class="card-top">
-            <div class="icon-wrap">🙋</div>
-            <span class="tag tag-class">全般</span>
-          </div>
-          <div class="card-title">「分からない」隠し挙手</div>
-          <div class="card-desc">端末から先生だけに「分からない」を送信。つまずきポイントを早期発見</div>
-        </a>
-        <a class="card cat-class" data-cat="class" href="https://manabitane.jp/thinking_board/" target="_blank">
-          <div class="card-top">
-            <div class="icon-wrap">🧠</div>
-            <span class="tag tag-class">全般</span>
-          </div>
-          <div class="card-title">シンキングボード</div>
-          <div class="card-desc">JAMボードよりも高性能。誰が何を書いたかちゃんとわかる</div>
-        </a>
-      </div>
-    </div>
-  </div>
 
-  <!-- 学校行事 -->
-  <div class="section-block" data-section="event">
-    <div class="section-label">学校行事</div>
+  </section><section class="section-block" data-section="event" id="event">
+    <h3 class="section-label">学校行事</h3>
     <div class="grid">
-      <a class="card cat-event" data-cat="event" href="https://manabitane.jp/undokai-scoreboard/" target="_blank">
+      <a class="card cat-event" data-cat="event" href="https://manabitane.jp/undokai-scoreboard/" target="_blank" rel="noopener">
         <div class="card-top">
-          <div class="icon-wrap">🏆</div>
+          <div class="icon-wrap" aria-hidden="true">🏆</div>
           <span class="tag tag-event">学校行事</span>
         </div>
         <div class="card-title">運動会スコアボード</div>
         <div class="card-desc">組設定・徒競走を得点に含めるか・種目ごとの得点設定も自由自在</div>
       </a>
-      <a class="card cat-event" data-cat="event" href="https://manabitane.jp/undokai-tokyoso/" target="_blank">
+      <a class="card cat-event" data-cat="event" href="https://manabitane.jp/undokai-tokyoso/" target="_blank" rel="noopener">
         <div class="card-top">
-          <div class="icon-wrap">🏃</div>
+          <div class="icon-wrap" aria-hidden="true">🏃</div>
           <span class="tag tag-event">学校行事</span>
         </div>
         <div class="card-title">運動会徒競走順メイカー</div>
         <div class="card-desc">徒競走の走る順番を背の順・出席番号順・タイム順などで一発編成</div>
       </a>
-      <a class="card cat-event" data-cat="event" href="https://manabitane.jp/kougai_check/" target="_blank">
-        <div class="card-top">
-          <div class="icon-wrap">📍</div>
-          <span class="tag tag-event">学校行事</span>
-        </div>
-        <div class="card-title">チェックポイント管理</div>
-        <div class="card-desc">引率教員間でCP通過をリアルタイム一覧管理</div>
-      </a>
-      <a class="card cat-event" data-cat="event" href="https://manabitane.jp/shugakuji/" target="_blank">
-        <div class="card-top">
-          <div class="icon-wrap">✅</div>
-          <span class="tag tag-event">学校行事</span>
-        </div>
-        <div class="card-title">就学時検診通過チェック</div>
-        <div class="card-desc">班ごとの検査終了を一覧チェックして効率化</div>
-      </a>
-    </div>
-  </div>
 
-  <!-- 校務 -->
-  <div class="section-block" data-section="admin">
-    <div class="section-label">校務・ツール</div>
+
+    </div>
+  </section><section class="section-block" data-section="admin" id="admin">
+    <h3 class="section-label">校務・ツール</h3>
     <div class="grid">
-      <a class="card cat-admin" data-cat="admin" href="https://manabitane.jp/ichiniti-hurikaeri/" target="_blank">
+      <a class="card cat-admin" data-cat="admin" href="https://manabitane.jp/ichiniti-hurikaeri/" target="_blank" rel="noopener">
         <div class="card-top">
-          <div class="icon-wrap">🗓️</div>
+          <div class="icon-wrap" aria-hidden="true">🗓️</div>
           <span class="tag tag-admin">校務</span>
         </div>
         <div class="card-title">補欠計画＆1日振り返りシートメイカー</div>
         <div class="card-desc">1日出張などで不在にするとき、補欠計画と同時に、児童が1日を生産的に過ごすための「めあて設定」と「振り返り」シートを一緒に作成</div>
       </a>
-      <a class="card cat-admin" data-cat="admin" href="https://docx2pdf-c04c.onrender.com/" target="_blank">
+      <a class="card cat-admin" data-cat="admin" href="https://docx2pdf-c04c.onrender.com/" target="_blank" rel="noopener">
         <div class="card-top">
-          <div class="icon-wrap">📄</div>
+          <div class="icon-wrap" aria-hidden="true">📄</div>
           <span class="tag tag-admin">校務</span>
         </div>
         <div class="card-title">DOCX → PDF 変換</div>
         <div class="card-desc">WordファイルをPDFに高品質変換。ドラッグ＆ドロップで複数ファイル同時対応</div>
       </a>
-      <a class="card cat-admin" data-cat="admin" href="https://manabitane.jp/talk-shoken/" target="_blank">
+      <a class="card cat-admin" data-cat="admin" href="https://manabitane.jp/talk-shoken/" target="_blank" rel="noopener">
         <div class="card-top">
-          <div class="icon-wrap">🎤</div>
+          <div class="icon-wrap" aria-hidden="true">🎤</div>
           <span class="tag tag-admin">校務</span>
         </div>
         <div class="card-title">しゃべって所見</div>
         <div class="card-desc">所見を「書く」時代は終わり！しゃべってメモ、AIで推敲、Excel出力で超時短</div>
       </a>
-      <a class="card cat-admin" data-cat="admin" href="https://manabitane.jp/desk-nameplate-maker/" target="_blank">
+      <a class="card cat-admin" data-cat="admin" href="https://manabitane.jp/desk-nameplate-maker/" target="_blank" rel="noopener">
         <div class="card-top">
-          <div class="icon-wrap">🪧</div>
+          <div class="icon-wrap" aria-hidden="true">🪧</div>
           <span class="tag tag-admin">校務</span>
         </div>
         <div class="card-title">机ネームプレートメイカー</div>
         <div class="card-desc">A3縦6名分を一気にPDF出力。名簿読み込み・ふりがな対応</div>
       </a>
-      <a class="card cat-admin" data-cat="admin" href="https://manabitane.jp/masume/" target="_blank">
+      <a class="card cat-admin" data-cat="admin" href="https://manabitane.jp/masume/" target="_blank" rel="noopener">
         <div class="card-top">
-          <div class="icon-wrap">📝</div>
+          <div class="icon-wrap" aria-hidden="true">📝</div>
           <span class="tag tag-admin">校務</span>
         </div>
         <div class="card-title">マス目・罫線ジェネレーター</div>
         <div class="card-desc">宿題や授業プリントをすぐ作成・印刷</div>
       </a>
-      <div class="card cat-admin card-wip" data-cat="admin" aria-disabled="true">
+      <a class="card cat-admin" data-cat="admin" href="https://manabitane.jp/kirinuki/" target="_blank" rel="noopener">
         <div class="card-top">
-          <div class="icon-wrap">🔀</div>
+          <div class="icon-wrap" aria-hidden="true">✂️</div>
+          <span class="tag tag-admin">校務</span>
+        </div>
+        <div class="card-title">顔写真切り抜き 4:3</div>
+        <div class="card-desc">一括切り抜き・保存。ブラウザ内完結で流出の心配なし</div>
+      </a>
+      <a class="card cat-admin" data-cat="admin" href="https://manabitane.jp/shukusho/" target="_blank" rel="noopener">
+        <div class="card-top">
+          <div class="icon-wrap" aria-hidden="true">🖼️</div>
+          <span class="tag tag-admin">校務</span>
+        </div>
+        <div class="card-title">画像縮小専門</div>
+        <div class="card-desc">割合を設定して一括リサイズ・保存</div>
+      </a>
+      <a class="card cat-admin" data-cat="admin" href="https://manabitane.jp/PDF_renketu/" target="_blank" rel="noopener">
+        <div class="card-top">
+          <div class="icon-wrap" aria-hidden="true">📎</div>
+          <span class="tag tag-admin">校務</span>
+        </div>
+        <div class="card-title">PDF連結くん</div>
+        <div class="card-desc">複数PDFをまとめて結合</div>
+      </a>
+      <a class="card cat-admin" data-cat="admin" href="https://manabitane.jp/thumb_print/" target="_blank" rel="noopener">
+        <div class="card-top">
+          <div class="icon-wrap" aria-hidden="true">🗂️</div>
+          <span class="tag tag-admin">校務</span>
+        </div>
+        <div class="card-title">画像サムネイル一覧</div>
+        <div class="card-desc">顔写真を一覧表示。ファイル名（名前）も自動表示</div>
+      </a>
+
+      <a class="card cat-admin" data-cat="admin" href="https://manabitane.jp/ruby-transparent-generator/" target="_blank" rel="noopener">
+        <div class="card-top">
+          <div class="icon-wrap" aria-hidden="true">🎨</div>
+          <span class="tag tag-admin">校務</span>
+        </div>
+        <div class="card-title">透過文字PNGジェネレーター</div>
+        <div class="card-desc">背景透過を簡単に作れる</div>
+      </a>
+      <a class="card cat-admin" data-cat="admin" href="https://github.com/Kou-no1/pdf2png" target="_blank" rel="noopener">
+        <div class="card-top">
+          <div class="icon-wrap" aria-hidden="true">📤</div>
+          <span class="tag tag-admin">校務</span>
+        </div>
+        <div class="card-title">pdf2png</div>
+        <div class="card-desc">PDFからPNGを作成。余白の削除にも対応</div>
+      </a>
+    <div class="card cat-admin card-wip" data-cat="admin" aria-disabled="true">
+        <div class="card-top">
+          <div class="icon-wrap" aria-hidden="true">🔀</div>
           <span class="tag tag-wip">🚧 工事中</span>
         </div>
         <div class="card-title">当番表ランダム作成</div>
@@ -777,107 +507,20 @@
       </div>
       <div class="card cat-admin card-wip" data-cat="admin" aria-disabled="true">
         <div class="card-top">
-          <div class="icon-wrap">🔄</div>
+          <div class="icon-wrap" aria-hidden="true">🔄</div>
           <span class="tag tag-wip">🚧 工事中</span>
         </div>
         <div class="card-title">当番表ローテーション</div>
         <div class="card-desc">上下ボタンでローテーション。シンプルに使いたい人向け</div>
         <div class="wip-note">いまは準備中です。公開までしばらくお待ちください</div>
       </div>
-      <a class="card cat-admin" data-cat="admin" href="https://manabitane.jp/kirinuki/" target="_blank">
-        <div class="card-top">
-          <div class="icon-wrap">✂️</div>
-          <span class="tag tag-admin">校務</span>
-        </div>
-        <div class="card-title">顔写真切り抜き 4:3</div>
-        <div class="card-desc">一括切り抜き・保存。ブラウザ内完結で流出の心配なし</div>
-      </a>
-      <a class="card cat-admin" data-cat="admin" href="https://manabitane.jp/shukusho/" target="_blank">
-        <div class="card-top">
-          <div class="icon-wrap">🖼️</div>
-          <span class="tag tag-admin">校務</span>
-        </div>
-        <div class="card-title">画像縮小専門</div>
-        <div class="card-desc">割合を設定して一括リサイズ・保存</div>
-      </a>
-      <a class="card cat-admin" data-cat="admin" href="https://manabitane.jp/PDF_renketu/" target="_blank">
-        <div class="card-top">
-          <div class="icon-wrap">📎</div>
-          <span class="tag tag-admin">校務</span>
-        </div>
-        <div class="card-title">PDF連結くん</div>
-        <div class="card-desc">複数PDFをまとめて結合</div>
-      </a>
-      <a class="card cat-admin" data-cat="admin" href="https://manabitane.jp/thumb_print/" target="_blank">
-        <div class="card-top">
-          <div class="icon-wrap">🗂️</div>
-          <span class="tag tag-admin">校務</span>
-        </div>
-        <div class="card-title">画像サムネイル一覧</div>
-        <div class="card-desc">顔写真を一覧表示。ファイル名（名前）も自動表示</div>
-      </a>
-      <div class="card cat-admin card-wip" data-cat="admin" aria-disabled="true">
-        <div class="card-top">
-          <div class="icon-wrap">💰</div>
-          <span class="tag tag-wip">🚧 工事中</span>
-        </div>
-        <div class="card-title">学年会計システム</div>
-        <div class="card-desc">学年のお金の管理をスプレッドシートで一元化</div>
-        <div class="wip-note">いまは準備中です。公開までしばらくお待ちください</div>
       </div>
-      <a class="card cat-admin" data-cat="admin" href="https://manabitane.jp/ruby-transparent-generator/" target="_blank">
-        <div class="card-top">
-          <div class="icon-wrap">🎨</div>
-          <span class="tag tag-admin">校務</span>
-        </div>
-        <div class="card-title">透過文字PNGジェネレーター</div>
-        <div class="card-desc">背景透過を簡単に作れる</div>
-      </a>
-      <a class="card cat-admin" data-cat="admin" href="https://github.com/Kou-no1/pdf2png" target="_blank">
-        <div class="card-top">
-          <div class="icon-wrap">📤</div>
-          <span class="tag tag-admin">校務</span>
-        </div>
-        <div class="card-title">pdf2png</div>
-        <div class="card-desc">PDFからPNGを作成。余白の削除にも対応</div>
-      </a>
-    </div>
-  </div>
-
-  <footer style="border-top: 0.5px solid #e0e0e0; padding: 1.5rem 0 1rem; text-align: center;">
-    <p style="font-size: 15px; color: #888; margin: 0 0 4px;">「あったらいいのに」を、作ってる。</p>
-    <p style="font-size: 12px; color: #aaa; margin: 0;">© 2026 まなびたね All rights reserved.</p>
-  </footer>
-
-</div>
-
-<script>
-  const btns = document.querySelectorAll('.filter-btn');
-  const cards = document.querySelectorAll('.card');
-  const sections = document.querySelectorAll('.section-block');
-
-  btns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      btns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const filter = btn.dataset.filter;
-
-      cards.forEach(card => {
-        if (filter === 'all' || card.dataset.cat === filter) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
-        }
-      });
-
-      sections.forEach(sec => {
-        const visibleCards = sec.querySelectorAll('.card:not(.hidden)');
-        sec.classList.toggle('hidden', visibleCards.length === 0);
-      });
-    });
-  });
-</script>
-
-</body>
-</html>
+  </section>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div><strong>まなびたね</strong><p>「あったらいいのに」を、作ってる。</p></div>
+  <nav aria-label="サイト情報"><a href="https://manabitane.jp/">公式トップ</a><a href="https://manabitane.jp/guide/">教材案内・使い方</a><a href="https://manabitane.jp/guide/about.html">まなびたねについて</a><a href="https://manabitane.jp/guide/assets/map-notice.txt">地図素材の出典</a><a href="#top">ページの先頭へ</a></nav>
+  <small>© 2026 まなびたね All rights reserved.</small>
+</div></footer>
+</body></html>
